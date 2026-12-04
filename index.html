@@ -111,6 +111,25 @@ body{
 .detail{margin-top:30px;padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-size:15px}
 .detail summary{cursor:pointer;font-weight:600;color:var(--ink)}
 .detail p{margin:10px 0 4px;font-size:15px}
+.grasp-lab{margin-top:54px}
+.grasp-lab h3,.quiz h3{margin:0;font-size:21px;line-height:1.4;font-weight:600}
+.grasp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.grasp-actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:24px}
+.grasp-actions .primary-btn{background:var(--accent);border-color:var(--accent);color:#fff}
+.grasp-actions .primary-btn:hover{background:#163F70;border-color:#163F70;color:#fff}
+.grasp-phase{margin-left:5px;font-size:13px;color:var(--muted)}
+.grasp-timeline{margin-top:20px}
+.grasp-explain{font-size:15px;color:var(--body)}
+.quiz{margin-top:56px}
+.quiz>p{font-size:15px}
+.quiz-item{padding:19px 0 20px;border-top:1px solid var(--rule)}
+.quiz-item:first-of-type{margin-top:28px}
+.quiz-item>p:first-child{margin:0;font-size:16px;color:var(--ink);font-weight:600}
+.quiz-options{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.quiz-options button[aria-pressed="true"]{border-color:var(--accent);background:#EDF3F9;color:var(--accent)}
+.quiz-options button.wrong[aria-pressed="true"]{border-color:var(--alert);background:var(--alert-bg);color:var(--alert)}
+.quiz-feedback{min-height:1.8em;margin-top:10px;font-size:14px;color:var(--muted)}
+.quiz-score{margin-top:5px;font-size:13px;color:var(--accent)}
 input[type=range]{--pct:50%;background:linear-gradient(to right,var(--accent) 0,var(--accent) var(--pct),var(--rule) var(--pct),var(--rule) 100%)}
 
 /* ---------- 首屏 ---------- */
@@ -264,6 +283,7 @@ footer .sig{margin-top:26px;font-size:12px;letter-spacing:.14em}
   .readout{grid-template-columns:1fr 1fr}
   .readout div:last-child{grid-column:1 / -1}
   .formula{padding:18px 18px;font-size:14px}
+  .grasp-grid{grid-template-columns:1fr;gap:0}
 }
 @media (max-width:560px){
   #topbar nav{display:none}
@@ -367,6 +387,51 @@ footer .sig{margin-top:26px;font-size:12px;letter-spacing:.14em}
   </div>
 
   <p style="font-size:13px;color:var(--muted);margin-top:14px">示意图。为了让偏差看得见，图里的距离做了明显夸张；真实场景里它可能只有十几像素。</p>
+
+  <div class="grasp-lab" id="graspLab">
+    <h3>把一次抓空放慢看</h3>
+    <p>蓝线是系统估计的杯子中心，橙线是杯子的实际中心。改变定位偏移和允许的中心偏移，再播放夹爪下降、合拢和抬起的过程。</p>
+    <div class="stage">
+      <span class="badge">几何演示 · 非实机</span>
+      <div class="canvas-box"><canvas id="graspCanvas" aria-label="抓取动画：夹爪朝估计位置下降；实际杯子偏离估计位置时，可能留在桌面"></canvas></div>
+    </div>
+    <div class="grasp-grid">
+      <div class="ctl">
+        <div class="ctl-head"><label for="graspOffset">横向定位偏移</label><b><span id="graspOffsetVal">+32</span> px</b></div>
+        <input type="range" id="graspOffset" min="-80" max="80" step="1" value="32">
+        <div class="ctl-scale"><span>左偏 80</span><span>对准</span><span>右偏 80</span></div>
+        <div class="ctl-actions" aria-label="定位偏移预设">
+          <button class="mini-btn" type="button" data-grasp-offset="0">完全对准</button>
+          <button class="mini-btn" type="button" data-grasp-offset="48">明显偏差</button>
+        </div>
+      </div>
+      <div class="ctl">
+        <div class="ctl-head"><label for="graspMargin">允许的中心偏移</label><b><span id="graspMarginVal">20</span> px</b></div>
+        <input type="range" id="graspMargin" min="8" max="40" step="1" value="20">
+        <div class="ctl-scale"><span>余量小</span><span>余量大</span></div>
+      </div>
+    </div>
+    <div class="grasp-actions">
+      <button class="mini-btn primary-btn" id="graspPlay" type="button">播放抓取</button>
+      <button class="mini-btn" id="graspRewind" type="button">回到起点</button>
+      <span class="grasp-phase" id="graspPhase" role="status" aria-live="polite">待播放</span>
+    </div>
+    <div class="ctl grasp-timeline">
+      <div class="ctl-head"><label for="graspTimeline">动作进度</label><b><span id="graspProgressVal">0</span>%</b></div>
+      <input type="range" id="graspTimeline" min="0" max="100" step="1" value="0">
+      <div class="ctl-scale"><span>定位</span><span>下降</span><span>合拢</span><span>抬起</span></div>
+    </div>
+    <div class="readout">
+      <div><span class="k">中心偏移</span><span class="v" id="graspAbsOffset">32<span class="u">px</span></span></div>
+      <div><span class="k">容许偏移</span><span class="v" id="graspMarginRead">20<span class="u">px</span></span></div>
+      <div><span class="k">几何判定</span><span class="v" id="graspVerdict" style="font-size:18px">会抓空</span></div>
+    </div>
+    <p class="grasp-explain" id="graspExplain">中心偏移超过演示容差，夹爪会朝估计位置合拢，杯子留在桌面。</p>
+    <details class="detail">
+      <summary>为什么这里只能叫“几何判定”？</summary>
+      <p>动画只比较画面中的中心偏移和预设容差，像素数按这幅示意画面计算。真实抓取还涉及深度、杯子形状、夹爪尺寸、相机与机械臂之间的坐标变换和控制误差，所以它不能预测真实成功率。</p>
+    </details>
+  </div>
 
   <div id="reelBox" class="reel">
     <div class="reel-empty">
@@ -586,6 +651,27 @@ footer .sig{margin-top:26px;font-size:12px;letter-spacing:.14em}
       <p>这里只讲了径向畸变，真实的标定误差还有切向畸变、主点偏移、标定板不平、运动模糊、温度漂移。把问题讲简化是有代价的：看懂了这页，不代表能调好一台相机。</p>
     </article>
   </div>
+
+  <div class="quiz" id="quiz">
+    <h3>离开前，试着判断三件事</h3>
+    <p>选一个答案，看看哪些数字属于模型推演，哪些结论需要真实实验。</p>
+    <div class="quiz-item" data-correct="1">
+      <p>01　把焦距拉长后，本页显示的角点偏移 RMS 会自动变小吗？</p>
+      <div class="quiz-options"><button class="mini-btn" type="button" data-choice="0" aria-pressed="false">会，边缘被裁掉了</button><button class="mini-btn" type="button" data-choice="1" aria-pressed="false">不会，统计画幅固定</button></div>
+      <p class="quiz-feedback" role="status" aria-live="polite"></p>
+    </div>
+    <div class="quiz-item" data-correct="0">
+      <p>02　第四幕的剩余偏差接近零，能保证机械臂一定抓住杯子吗？</p>
+      <div class="quiz-options"><button class="mini-btn" type="button" data-choice="0" aria-pressed="false">不能，还有其他误差</button><button class="mini-btn" type="button" data-choice="1" aria-pressed="false">能，标定已经完成</button></div>
+      <p class="quiz-feedback" role="status" aria-live="polite"></p>
+    </div>
+    <div class="quiz-item" data-correct="1">
+      <p>03　第五幕曲线上的成功率能当作真实机器人实验数据引用吗？</p>
+      <div class="quiz-options"><button class="mini-btn" type="button" data-choice="0" aria-pressed="false">能，页面实时计算了它</button><button class="mini-btn" type="button" data-choice="1" aria-pressed="false">不能，它是示意函数</button></div>
+      <p class="quiz-feedback" role="status" aria-live="polite"></p>
+    </div>
+    <p class="quiz-score" id="quizScore" aria-live="polite">尚未作答</p>
+  </div>
 </section>
 
 </main>
@@ -615,6 +701,8 @@ var HALF_Y = CELL * ROWS / 2;
 var state = { f: 500, k1: -0.12 };
 var CAL_TRUE = -0.23, calibrationGuess = 0;
 var pixelError = 12, depth = 0.60;
+var graspState = { offset: 32, margin: 20, progress: 0, playing: false, raf: 0 };
+var GRASP_DURATION = 2800;
 
 // 滑杆范围
 var F_MIN = 260, F_MAX = 1100;
@@ -874,6 +962,115 @@ function drawFrame(ctx, W, H){
   ctx.restore();
 }
 
+function smoothStep(t){ return t * t * (3 - 2 * t); }
+
+function drawMug(ctx, x, top){
+  ctx.save();
+  ctx.strokeStyle = '#D8D2C8';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.ellipse(x + 26, top + 27, 13, 17, 0, -Math.PI / 2, Math.PI / 2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x - 25, top + 7);
+  ctx.lineTo(x - 21, top + 55);
+  ctx.quadraticCurveTo(x, top + 63, x + 21, top + 55);
+  ctx.lineTo(x + 25, top + 7);
+  ctx.closePath();
+  ctx.fillStyle = '#EEEAE2';
+  ctx.fill();
+  ctx.strokeStyle = '#C8C2B8';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.ellipse(x, top + 7, 25, 7, 0, 0, Math.PI * 2);
+  ctx.fillStyle = '#F8F5EF';
+  ctx.fill();
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.ellipse(x, top + 7, 18, 3.5, 0, 0, Math.PI * 2);
+  ctx.fillStyle = '#535A64';
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawGrasp(view){
+  var ctx = view.ctx, W = view.W, H = view.H;
+  if (!ctx) return;
+  var t = graspState.progress;
+  var hit = Math.abs(graspState.offset) <= graspState.margin;
+  var actualX = 320 + graspState.offset;
+  var down = smoothStep(Math.min(t / 0.40, 1));
+  var close = smoothStep(Math.max(0, Math.min((t - 0.40) / 0.24, 1)));
+  var lift = smoothStep(Math.max(0, Math.min((t - 0.64) / 0.36, 1)));
+  var headY = 35 + down * 110 - lift * 75;
+  var jawGap = 51 - close * 19;
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.save();
+  ctx.scale(W / 640, H / 360);
+  ctx.fillStyle = '#0E1014';
+  ctx.fillRect(0, 0, 640, 360);
+  ctx.strokeStyle = 'rgba(255,255,255,.045)';
+  ctx.lineWidth = 1;
+  for (var x = 40; x < 640; x += 80){
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 286); ctx.stroke();
+  }
+  for (var y = 46; y < 286; y += 60){
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(640, y); ctx.stroke();
+  }
+
+  ctx.fillStyle = 'rgba(111,168,232,.12)';
+  ctx.fillRect(320 - graspState.margin, 214, graspState.margin * 2, 71);
+  ctx.setLineDash([5, 5]);
+  ctx.strokeStyle = '#6FA8E8';
+  ctx.beginPath(); ctx.moveTo(320, 37); ctx.lineTo(320, 285); ctx.stroke();
+  ctx.strokeStyle = '#FF8A63';
+  ctx.beginPath(); ctx.moveTo(actualX, 185); ctx.lineTo(actualX, 285); ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.fillStyle = '#272D36';
+  ctx.fillRect(0, 286, 640, 74);
+  ctx.fillStyle = '#6A737E';
+  ctx.fillRect(0, 285, 640, 2);
+  drawMug(ctx, actualX, 224 - (hit ? lift * 75 : 0));
+
+  ctx.fillStyle = '#8B949F';
+  ctx.fillRect(312, 0, 16, headY);
+  ctx.fillStyle = '#B3BBC3';
+  ctx.fillRect(289, headY, 62, 43);
+  ctx.fillStyle = '#333C48';
+  ctx.fillRect(297, headY + 8, 46, 9);
+  ctx.fillStyle = '#CBD2D8';
+  ctx.fillRect(320 - jawGap - 7, headY + 42, 10, 75);
+  ctx.fillRect(320 + jawGap - 3, headY + 42, 10, 75);
+  ctx.fillStyle = '#75C9DD';
+  ctx.fillRect(320 - jawGap + 1, headY + 85, 3, 32);
+  ctx.fillRect(320 + jawGap - 3, headY + 85, 3, 32);
+
+  ctx.font = '13px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#9FC5EF';
+  ctx.textAlign = 'left';
+  ctx.fillText('系统估计的位置', 22, 25);
+  ctx.fillStyle = '#FFAA8C';
+  ctx.textAlign = 'right';
+  ctx.fillText('杯子的实际位置', 618, 62);
+  ctx.fillStyle = '#B9C0C8';
+  ctx.textAlign = 'left';
+  ctx.fillText('中心偏移 ' + (graspState.offset > 0 ? '+' : '') + graspState.offset + ' px', 22, 330);
+  ctx.textAlign = 'right';
+  ctx.fillText('容许 ' + graspState.margin + ' px', 618, 330);
+  if (t >= 0.96){
+    ctx.textAlign = 'center';
+    ctx.font = '600 16px "PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillStyle = hit ? '#8CD5D0' : '#FF9A7A';
+    ctx.fillText(hit ? '抓住了' : '抓空了', 320, 326);
+  }
+  drawFrame(ctx, 640, 360);
+  ctx.restore();
+}
+
 function drawScene(view, opts){
   var ctx = view.ctx, W = view.W, H = view.H;
   if (!ctx) return;
@@ -1041,6 +1238,7 @@ function drawChart(view, err){
 
 var vf2   = makeView(document.getElementById('vf2'), 0.625);
 var vf3   = makeView(document.getElementById('vf3'), 0.625);
+var graspView = makeView(document.getElementById('graspCanvas'), 0.5625);
 var calib = makeView(document.getElementById('calib'), 0.625);
 var chart = makeView(document.getElementById('chart'), 0.56);
 
@@ -1070,6 +1268,19 @@ var elDepth = document.getElementById('depth');
 var elDepthV = document.getElementById('depthVal');
 var elConvertFocal = document.getElementById('convertFocal');
 var elWorldError = document.getElementById('worldError');
+var elGraspOffset = document.getElementById('graspOffset');
+var elGraspMargin = document.getElementById('graspMargin');
+var elGraspTimeline = document.getElementById('graspTimeline');
+var elGraspOffsetV = document.getElementById('graspOffsetVal');
+var elGraspMarginV = document.getElementById('graspMarginVal');
+var elGraspProgressV = document.getElementById('graspProgressVal');
+var elGraspAbsOffset = document.getElementById('graspAbsOffset');
+var elGraspMarginRead = document.getElementById('graspMarginRead');
+var elGraspVerdict = document.getElementById('graspVerdict');
+var elGraspExplain = document.getElementById('graspExplain');
+var elGraspPhase = document.getElementById('graspPhase');
+var elGraspPlay = document.getElementById('graspPlay');
+var quizScore = document.getElementById('quizScore');
 var resetBtn = document.getElementById('resetBtn');
 var mobileResetBtn = document.getElementById('mobileResetBtn');
 var menuBtn = document.getElementById('menuBtn');
@@ -1099,6 +1310,42 @@ function verdictOf(e){
   if (e < 12) return '可见，但常被忽略';
   if (e < 25) return '明显';
   return '严重';
+}
+
+function stopGraspAnimation(){
+  if (graspState.raf) cancelAnimationFrame(graspState.raf);
+  graspState.raf = 0;
+  graspState.playing = false;
+}
+
+function renderGrasp(){
+  var hit = Math.abs(graspState.offset) <= graspState.margin;
+  var progress = graspState.progress;
+  elGraspOffset.value = graspState.offset;
+  elGraspMargin.value = graspState.margin;
+  elGraspTimeline.value = progress >= 1 ? 100 : Math.floor(progress * 100);
+  elGraspOffsetV.textContent = (graspState.offset > 0 ? '+' : '') + graspState.offset;
+  elGraspMarginV.textContent = graspState.margin;
+  elGraspProgressV.textContent = progress >= 1 ? 100 : Math.floor(progress * 100);
+  elGraspAbsOffset.innerHTML = Math.abs(graspState.offset) + '<span class="u">px</span>';
+  elGraspMarginRead.innerHTML = graspState.margin + '<span class="u">px</span>';
+  elGraspVerdict.textContent = hit ? '可抓住' : '会抓空';
+  elGraspVerdict.style.color = hit ? 'var(--accent)' : 'var(--alert)';
+  elGraspExplain.textContent = hit
+    ? '按本页的几何规则，中心偏移没有超过容差，动画中的杯子会随夹爪抬起。这不是对真实抓取成功率的预测。'
+    : '按本页的几何规则，中心偏移超过容差。夹爪朝估计位置合拢，动画中的杯子留在桌面。';
+  elGraspPhase.textContent = progress === 0 ? '待播放'
+    : progress < 0.40 ? '夹爪下降中'
+    : progress < 0.64 ? '夹爪合拢中'
+    : progress < 1 ? '抬起检查中'
+    : hit ? '抓取完成' : '抓空完成';
+  elGraspPlay.textContent = graspState.playing ? '暂停'
+    : progress >= 1 ? '重新播放'
+    : progress > 0 ? '继续播放' : '播放抓取';
+  elGraspOffset.style.setProperty('--pct', ((graspState.offset + 80) / 160 * 100).toFixed(2) + '%');
+  elGraspMargin.style.setProperty('--pct', ((graspState.margin - 8) / 32 * 100).toFixed(2) + '%');
+  elGraspTimeline.style.setProperty('--pct', (progress * 100).toFixed(2) + '%');
+  drawGrasp(graspView);
 }
 
 function render(){
@@ -1149,6 +1396,7 @@ function render(){
   elGuess.style.setProperty('--pct', (((calibrationGuess - K_MIN) / (K_MAX - K_MIN)) * 100).toFixed(2) + '%');
   elPixelError.style.setProperty('--pct', (pixelError / 40 * 100).toFixed(2) + '%');
   elDepth.style.setProperty('--pct', ((depth - 0.30) / 0.90 * 100).toFixed(2) + '%');
+  renderGrasp();
 }
 
 /* ==================================================
@@ -1174,12 +1422,80 @@ function onConversion(){
   render();
 }
 
+function onGraspParameter(){
+  stopGraspAnimation();
+  graspState.offset = parseInt(elGraspOffset.value, 10);
+  graspState.margin = parseInt(elGraspMargin.value, 10);
+  graspState.progress = 0;
+  renderGrasp();
+}
+
+function playGraspAnimation(){
+  if (graspState.playing){
+    stopGraspAnimation();
+    renderGrasp();
+    return;
+  }
+  if (graspState.progress >= 1) graspState.progress = 0;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    graspState.progress = 1;
+    renderGrasp();
+    return;
+  }
+  graspState.playing = true;
+  var started = performance.now() - graspState.progress * GRASP_DURATION;
+  function frame(now){
+    if (!graspState.playing) return;
+    graspState.progress = Math.min(1, (now - started) / GRASP_DURATION);
+    if (graspState.progress >= 1){
+      graspState.playing = false;
+      graspState.raf = 0;
+    }
+    renderGrasp();
+    if (graspState.playing) graspState.raf = requestAnimationFrame(frame);
+  }
+  graspState.raf = requestAnimationFrame(frame);
+  renderGrasp();
+}
+
 function setPreset(kind, value){
   if (kind === 'focal') { elFocal.value = value; onFocal(); }
   if (kind === 'dist') { elDist.value = value; onDist(); }
 }
 
+var quizItems = Array.prototype.slice.call(document.querySelectorAll('.quiz-item'));
+var quizExplanations = [
+  '这里固定了参考画幅和焦距来统计 RMS，取景范围改变不会让统计点集缩小。',
+  '角点贴合只验证了图像模型；坐标变换、夹爪和控制环节还需要单独检查。',
+  '这条曲线来自预设示意函数，真实成功率必须通过受控抓取实验测量。'
+];
+
+function updateQuizScore(){
+  var answered = 0, correct = 0;
+  quizItems.forEach(function(item){
+    var selected = item.getAttribute('data-selected');
+    if (selected !== null){
+      answered++;
+      if (selected === item.getAttribute('data-correct')) correct++;
+    }
+  });
+  quizScore.textContent = answered ? '已答 ' + answered + '/3 · 答对 ' + correct + '/3' : '尚未作答';
+}
+
+function resetQuiz(){
+  quizItems.forEach(function(item){
+    item.removeAttribute('data-selected');
+    item.querySelector('.quiz-feedback').textContent = '';
+    Array.prototype.forEach.call(item.querySelectorAll('[data-choice]'), function(button){
+      button.setAttribute('aria-pressed', 'false');
+      button.classList.remove('wrong');
+    });
+  });
+  updateQuizScore();
+}
+
 function resetExperiment(){
+  stopGraspAnimation();
   elFocal.value = 500;
   elDist.value = -0.12;
   elGuess.value = 0;
@@ -1190,7 +1506,11 @@ function resetExperiment(){
   calibrationGuess = 0;
   pixelError = 12;
   depth = 0.60;
+  graspState.offset = 32;
+  graspState.margin = 20;
+  graspState.progress = 0;
   elCalibFeedback.textContent = '';
+  resetQuiz();
   render();
   var url = new URL(window.location.href);
   url.searchParams.delete('f');
@@ -1198,6 +1518,8 @@ function resetExperiment(){
   url.searchParams.delete('g');
   url.searchParams.delete('u');
   url.searchParams.delete('z');
+  url.searchParams.delete('go');
+  url.searchParams.delete('gm');
   window.history.replaceState(null, '', url.toString());
   setMenu(false);
   shareStatus.textContent = '';
@@ -1217,6 +1539,8 @@ function copyShareLink(){
   url.searchParams.set('g', calibrationGuess.toFixed(3));
   url.searchParams.set('u', pixelError);
   url.searchParams.set('z', depth.toFixed(2));
+  url.searchParams.set('go', graspState.offset);
+  url.searchParams.set('gm', graspState.margin);
   var text = url.toString();
   var message = window.location.protocol === 'file:'
     ? '链接已复制；本地文件只能在本机打开，发布后再分享'
@@ -1247,6 +1571,48 @@ elDist5.addEventListener('input', function(){ elDist.value = elDist5.value; onDi
 elGuess.addEventListener('input', onGuess);
 elPixelError.addEventListener('input', onConversion);
 elDepth.addEventListener('input', onConversion);
+elGraspOffset.addEventListener('input', onGraspParameter);
+elGraspMargin.addEventListener('input', onGraspParameter);
+elGraspTimeline.addEventListener('input', function(){
+  stopGraspAnimation();
+  graspState.progress = parseInt(elGraspTimeline.value, 10) / 100;
+  renderGrasp();
+});
+elGraspPlay.addEventListener('click', playGraspAnimation);
+document.getElementById('graspRewind').addEventListener('click', function(){
+  stopGraspAnimation();
+  graspState.progress = 0;
+  renderGrasp();
+});
+Array.prototype.forEach.call(document.querySelectorAll('[data-grasp-offset]'), function(button){
+  button.addEventListener('click', function(){
+    elGraspOffset.value = button.getAttribute('data-grasp-offset');
+    onGraspParameter();
+  });
+});
+quizItems.forEach(function(item, index){
+  Array.prototype.forEach.call(item.querySelectorAll('[data-choice]'), function(button){
+    button.addEventListener('click', function(){
+      var selected = button.getAttribute('data-choice');
+      var correct = selected === item.getAttribute('data-correct');
+      item.setAttribute('data-selected', selected);
+      Array.prototype.forEach.call(item.querySelectorAll('[data-choice]'), function(option){
+        var chosen = option === button;
+        option.setAttribute('aria-pressed', chosen ? 'true' : 'false');
+        option.classList.toggle('wrong', chosen && !correct);
+      });
+      item.querySelector('.quiz-feedback').textContent =
+        (correct ? '答对了。' : '再想一想。') + quizExplanations[index];
+      updateQuizScore();
+    });
+  });
+});
+document.addEventListener('visibilitychange', function(){
+  if (document.hidden && graspState.playing){
+    stopGraspAnimation();
+    renderGrasp();
+  }
+});
 document.getElementById('checkGuess').addEventListener('click', function(){
   var residual = calibrationStats().rms;
   elCalibFeedback.textContent = residual < 1
@@ -1287,11 +1653,14 @@ Array.prototype.forEach.call(document.querySelectorAll('.mobile-nav a'), functio
   var params = new URLSearchParams(window.location.search);
   var f = parseFloat(params.get('f')), k = parseFloat(params.get('k'));
   var g = parseFloat(params.get('g')), u = parseFloat(params.get('u')), z = parseFloat(params.get('z'));
+  var go = parseFloat(params.get('go')), gm = parseFloat(params.get('gm'));
   if (isFinite(f) && f >= F_MIN && f <= F_MAX) elFocal.value = f;
   if (isFinite(k) && k >= K_MIN && k <= K_MAX) elDist.value = k;
   if (isFinite(g) && g >= K_MIN && g <= K_MAX) elGuess.value = g;
   if (isFinite(u) && u >= 0 && u <= 40) elPixelError.value = u;
   if (isFinite(z) && z >= 0.30 && z <= 1.20) elDepth.value = z;
+  if (isFinite(go) && go >= -80 && go <= 80) graspState.offset = Math.round(go);
+  if (isFinite(gm) && gm >= 8 && gm <= 40) graspState.margin = Math.round(gm);
   state.f = parseFloat(elFocal.value);
   state.k1 = parseFloat(elDist.value);
   calibrationGuess = parseFloat(elGuess.value);
@@ -1340,6 +1709,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.mobile-nav a'), functio
 function fitAll(){
   vf2.fit();
   vf3.fit();
+  graspView.fit();
   calib.fit();
   chart.fit();
   render();
