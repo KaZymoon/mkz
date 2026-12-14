@@ -293,20 +293,9 @@ footer .sig{margin-top:26px;font-size:12px;letter-spacing:.14em}
   .mobile-nav nav{grid-template-columns:repeat(2,1fr)}
 }
 
-/* ---------- 机器人抓取街机 ---------- */
-.game-intro{padding:58px 0 70px;background:radial-gradient(ellipse at 50% 0%,#263c46,#111820 65%);color:#f5f2e9}
-.game-wrap{max-width:980px;margin:0 auto;padding:0 24px}.game-kicker{font-size:12px;letter-spacing:.22em;color:#7fe2d7}
-.game-intro h2{font-size:clamp(30px,5vw,46px);color:#fff;margin-top:10px;letter-spacing:-.03em}.game-intro p{color:#c5d0d5;margin-top:12px;max-width:53em}
-.game-panel{margin-top:28px;background:#11191f;border:1px solid #34454b;border-radius:18px;overflow:hidden;box-shadow:0 28px 70px #0005}
-.game-hud{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 18px;color:#91a5a8;font-size:12px;letter-spacing:.05em}.game-hud strong{display:block;color:#fff;font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums}
-.game-reset{border:1px solid #52636a;background:transparent;color:#c4d0d0;border-radius:8px;padding:8px 11px;font:inherit;font-size:12px;cursor:pointer}
-.game-view{display:block;line-height:0;background:#0a1118}#robotCanvas{width:100%;height:auto;display:block;aspect-ratio:16/9;touch-action:none;cursor:crosshair}
-.mission-banner{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 18px;background:#1a262c;color:#a9b9b8;font-size:13px}.mission-banner strong{color:#f5d36e;font-size:15px}
-.game-controls{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:18px}.game-control-copy{display:flex;justify-content:space-between;align-items:center;gap:18px}.game-control-copy p{margin:0;color:#bdc9c9;font-size:13px}
-.game-pad{display:grid;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(2,38px);gap:5px;flex:none}.game-pad button,.game-grab{border:1px solid #52636a;background:#23333b;color:#f7f4ec;border-radius:8px;font:inherit;cursor:pointer}.game-pad button{font-size:18px}.game-pad button:first-child{grid-column:2}.game-pad button:active,.game-grab:active{transform:translateY(1px)}
-.game-grab{padding:13px 20px;background:#f2a34a;border-color:#f2a34a;color:#241d14;font-weight:800;white-space:nowrap;box-shadow:0 5px 0 #a85d2a}.game-grab:disabled{opacity:.78;cursor:wait}
-.game-feedback{min-height:42px;padding:0 18px 14px;color:#bac8c8;font-size:14px}.game-feedback b{color:#fff}.game-legend{color:#84999b;font-size:11px;padding:0 18px 18px;display:flex;gap:10px;flex-wrap:wrap}.game-legend .target{color:#f5d36e}.game-legend .danger{color:#ff8880}
-@media(max-width:680px){.game-controls{grid-template-columns:1fr;gap:16px}.game-control-copy{align-items:flex-start;flex-direction:column}.game-pad{align-self:center}.mission-banner{align-items:flex-start;flex-direction:column;gap:3px}.game-hud{flex-wrap:wrap}}
+/* ---------- 逐章战役模式 ---------- */
+.campaign-intro{padding:30px 0 38px;margin-bottom:6px}.campaign-shell{padding:24px 26px;background:#151e23;border-radius:14px;color:#eef1e9;position:relative;overflow:hidden;box-shadow:0 16px 40px #1a1a1814}.campaign-shell:after{content:'⌁';position:absolute;right:22px;top:-48px;font-size:190px;line-height:1;color:#26373b;pointer-events:none}.campaign-kicker{font:11px/1.5 ui-monospace,monospace;letter-spacing:.18em;color:#76daca}.campaign-title{margin:6px 0 0;font-size:24px;font-weight:650;color:#fff}.campaign-copy{margin:8px 0 0;color:#b6c5c2;font-size:14px;line-height:1.7;max-width:50em}.campaign-progress{display:flex;gap:6px;margin-top:19px;position:relative;z-index:1}.campaign-node{height:7px;flex:1;background:#344146;border-radius:8px;overflow:hidden}.campaign-node i{display:block;width:0;height:100%;background:#f1b957;transition:width .35s ease}.campaign-node.done i{width:100%}.campaign-status{margin-top:12px;color:#8fa19f;font-size:12px;position:relative;z-index:1}
+.quest-card{margin:36px 0 8px;padding:21px 22px;background:linear-gradient(130deg,#172329,#202e32);border:1px solid #405054;border-radius:14px;color:#eaf0e9;box-shadow:0 14px 34px #17232918;position:relative;overflow:hidden;scroll-margin-top:80px}.quest-card:before{content:'';position:absolute;inset:0 auto 0 0;width:4px;background:#e9ac4f}.quest-card.locked{filter:saturate(.45);opacity:.72}.quest-card.cleared:before{background:#73d1a8}.quest-top{display:flex;align-items:center;gap:14px}.quest-avatar{width:58px;height:58px;flex:none;display:grid;place-items:center;border:1px solid #52666b;border-radius:13px;background:#0f191e;font-size:34px}.quest-level{color:#82d7c8;font:10px/1.5 ui-monospace,monospace;letter-spacing:.16em}.quest-title{margin:3px 0 0;color:#fff;font-size:19px;line-height:1.35}.quest-desc{margin:14px 0 0;color:#c1cdca;font-size:14px;line-height:1.7}.quest-mechanic{margin-top:11px;color:#f0c873;font-size:12px}.quest-boss{margin-left:auto;text-align:right;font-size:11px;color:#8ca09e;white-space:nowrap}.quest-hp{display:flex;align-items:center;gap:7px;margin-top:6px}.quest-hpbar{width:72px;height:6px;background:#455257;border-radius:6px;overflow:hidden}.quest-hpbar i{display:block;width:100%;height:100%;background:#ec765f;transition:width .35s ease}.cleared .quest-hpbar i{width:0}.quest-hp em{font-style:normal;color:#d9aaa0}.quest-input{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:17px}.quest-input label{font-size:13px;color:#aebfbc}.quest-input input{width:120px;padding:9px 10px;border:1px solid #5b6b6d;border-radius:7px;background:#0e171b;color:#fff;font:inherit;font-size:15px}.quest-input input:focus{outline:2px solid #73d1c5}.quest-btn,.quest-choice,.quest-next{border:1px solid #eab057;background:#f0b655;color:#241e15;border-radius:7px;padding:9px 13px;font:inherit;font-size:13px;font-weight:650;cursor:pointer}.quest-choice{margin:14px 7px 0 0;background:#25363b;border-color:#52696b;color:#e6efeb}.quest-btn:disabled{background:#435052;border-color:#435052;color:#a5b0ac;cursor:not-allowed}.quest-result{min-height:23px;margin-top:12px;color:#a9c7bd;font-size:13px}.quest-card.cleared .quest-result{color:#87e0b5}.quest-next{display:none;margin-top:7px;text-decoration:none}.quest-card.cleared .quest-next{display:inline-block}.quest-lock{display:none;color:#90a09e;font-size:12px;margin-top:14px}.quest-card.locked .quest-lock{display:block}.quest-card.locked .quest-desc,.quest-card.locked .quest-input,.quest-card.locked .quest-choices{opacity:.48;pointer-events:none}.quest-readout{color:#88d8c9;font-variant-numeric:tabular-nums;font-size:13px}
 </style>
 </head>
 <body>
@@ -315,7 +304,7 @@ footer .sig{margin-top:26px;font-size:12px;letter-spacing:.14em}
 
 <div id="topbar">
   <div class="tb-inner">
-    <a class="tb-brand" href="#top">差之毫厘<span>相机标定交互实验</span></a>
+    <a class="tb-brand" href="#top">差之毫厘<span>五章机器人战役</span></a>
     <nav>
       <a href="#mission">任务</a>
       <a href="#act1" data-t="act1">抓空</a>
@@ -354,19 +343,13 @@ footer .sig{margin-top:26px;font-size:12px;letter-spacing:.14em}
   <div class="sub">机器人为什么会「抓空」<span>一个关于相机标定的交互实验</span></div>
   <p class="lede">它明明朝着杯子伸出了手，却抓了个空。大多数人第一反应是手不够灵巧、模型不够聪明。但把相机的画面和控制端拿到的坐标摆在一起，问题常常出现在更早的地方——它从一开始就「看错」了。</p>
   <div class="hr"></div>
-  <div class="hint">向下滚动，滑杆可以拖动</div>
+  <div class="hint">完成五章挑战，收集机器人模块，击败偏差魔王</div>
 </header>
 
 <main>
 
 
-<section class="game-intro" id="mission"><div class="game-wrap">
-<div class="game-kicker">ROBOT POV · CLAW MACHINE PROTOCOL</div><h2>把机甲零件，从废料堆里夹出来</h2>
-<p>实验室停电，机甲只剩最后一格电。你要从杂乱的零件仓里依次找回电池、导航芯片和驱动齿轮。移动机械臂，对准后放下夹爪——抓错四次，机甲就彻底关机。</p>
-<div class="game-panel"><div class="game-hud"><span>回收进度<strong id="gameRound">0 / 3</strong></span><span>得分<strong id="gameScore">0</strong></span><span>连抓<strong id="gameCombo">0</strong></span><span>失误<strong id="gameMisses">0 / 4</strong></span><button class="game-reset" id="gameRestart" type="button">重置机甲</button></div>
-<div class="mission-banner"><strong id="gameObjective">当前要找：能源电池</strong><span id="gameCalibrationState">相机偏差：0 px</span></div><div class="game-view"><canvas id="robotCanvas" aria-label="机器人第一人称抓取机甲零件游戏"></canvas></div>
-<div class="game-controls"><div class="game-control-copy"><p id="gameHint">观察视野里的零件，移动机械臂让夹爪对准目标。也可以直接点画面移动到该位置。</p><div class="game-pad" aria-label="移动机械臂"><button type="button" data-move="0,-1" aria-label="向上">↑</button><button type="button" data-move="-1,0" aria-label="向左">←</button><button type="button" data-move="0,1" aria-label="向下">↓</button><button type="button" data-move="1,0" aria-label="向右">→</button></div></div><button class="game-grab" id="gameGrab" type="button">放下夹爪</button></div>
-<div class="game-feedback" id="gameFeedback" role="status" aria-live="polite">← → ↑ ↓ 移动 · 点击画面定位 · 空格放下夹爪</div><div class="game-legend"><span class="target">● 当前任务零件</span><span>○ 普通零件</span><span class="danger">✦ 故障核心（别碰）</span><span>相机误差会让你看到的位置和真实位置错开。</span></div></div></div></section>
+<section class="campaign-intro wrap" id="mission"><div class="campaign-shell"><div class="campaign-kicker">MAIN QUEST · 差之毫厘</div><div class="campaign-title">修好机械臂，击败「偏差魔王」</div><p class="campaign-copy">魔王把相机、坐标和夹爪之间的误差变成了五道关卡。每读懂一个环节，就能获得一个机器人模块。用本章实验控件完成挑战、逐关解锁，最后击穿魔王护盾。</p><div class="campaign-progress" id="campaignProgress"><span class="campaign-node"><i></i></span><span class="campaign-node"><i></i></span><span class="campaign-node"><i></i></span><span class="campaign-node"><i></i></span><span class="campaign-node"><i></i></span></div><div class="campaign-status" id="campaignStatus" aria-live="polite">已启动 · 第 1 关开放：让夹爪真正碰到目标</div></div></section>
 <!-- ============ 第一幕 ============ -->
 <section class="wrap reveal" id="act1">
   <div class="act-no">第 一 幕</div>
@@ -458,6 +441,7 @@ footer .sig{margin-top:26px;font-size:12px;letter-spacing:.14em}
     </details>
   </div>
 
+  <div class="quest-card" id="quest1" data-quest="0"><div class="quest-top"><div class="quest-avatar">👾</div><div><div class="quest-level">LEVEL 01 · GRASP</div><h3 class="quest-title">抓空怪：打中它的抓取核心</h3></div><div class="quest-boss">BOSS HP<div class="quest-hp"><span class="quest-hpbar"><i></i></span><em>100</em></div></div></div><p class="quest-desc">把上面的横向定位偏移调到夹爪容差之内，再播放抓取。偏差越过容差，这一击就会落空。</p><div class="quest-mechanic">通关奖励：精准夹爪模块</div><div class="quest-result" id="questResult1" role="status">等待校准抓取位置。</div><button class="quest-btn" id="questAttack1" type="button">发射抓取</button><div class="quest-lock">先完成上一关，解锁抓空怪。</div><a class="quest-next" href="#act2">前往第 2 关 →</a></div>
   <div id="reelBox" class="reel">
     <div class="reel-empty">
       <div class="reel-play"><i></i></div>
@@ -507,6 +491,7 @@ footer .sig{margin-top:26px;font-size:12px;letter-spacing:.14em}
   <p>在这个简化实验里，拖动焦距只改变取景范围，畸变系数保持不变。因此下面统计的偏移量也不会随取景变窄而变小；真实镜头换了焦段，还要检查原来的标定参数是否适用。</p>
 
   <p>所以标定通常需要从不同距离、不同角度拍摄多张照片，让角点分布到画面的不同位置，才有足够的信息估计参数并检查误差。</p>
+  <div class="quest-card locked" id="quest2" data-quest="1"><div class="quest-top"><div class="quest-avatar">🌀</div><div><div class="quest-level">LEVEL 02 · PROJECTION</div><h3 class="quest-title">透视怪：算出目标坐标</h3></div><div class="quest-boss">BOSS HP<div class="quest-hp"><span class="quest-hpbar"><i></i></span><em>100</em></div></div></div><p class="quest-desc">目标离相机 0.60 m，横向偏移 0.12 m。根据本章焦距，用投影公式算出它离画面中心多少像素。改变焦距后，答案也会变。</p><div class="quest-mechanic">通关奖励：透视雷达模块</div><div class="quest-input"><label for="questAnswer2">像素坐标 u − cₓ =</label><input id="questAnswer2" type="number" step="1" inputmode="decimal" placeholder="输入像素值"><span class="quest-readout" id="questReadout2"></span><span>px</span><button class="quest-btn" id="questAttack2" type="button">命中目标</button></div><div class="quest-result" id="questResult2" role="status">等待计算投影坐标。</div><div class="quest-lock">先击败抓空怪，透视怪才会出现。</div><a class="quest-next" href="#act3">前往第 3 关 →</a></div>
 </section>
 
 <!-- ============ 第三幕 ============ -->
@@ -554,6 +539,7 @@ footer .sig{margin-top:26px;font-size:12px;letter-spacing:.14em}
   <p>标定在做的事情，就是从几十张这样的照片里，把 <var>f</var>、<var>c<sub>x</sub></var>、<var>c<sub>y</sub></var>、<var>k</var><sub>1</sub>、<var>k</var><sub>2</sub> 这些参数反推出来。</p>
 
   <p class="pull">相机参数要从图像里间接估计，估计值可能有误差。如果没有检查和修正，位置偏差就可能传到控制端。</p>
+  <div class="quest-card locked" id="quest3" data-quest="2"><div class="quest-top"><div class="quest-avatar">🪲</div><div><div class="quest-level">LEVEL 03 · DISTORTION</div><h3 class="quest-title">畸变虫：看穿边缘幻象</h3></div><div class="quest-boss">BOSS HP<div class="quest-hp"><span class="quest-hpbar"><i></i></span><em>100</em></div></div></div><p class="quest-desc">观察上方畸变棋盘格。边缘角点被推向中心，还是推离中心？看当前 k₁ 的正负，再选择方向。</p><div class="quest-mechanic">通关奖励：畸变视觉模块</div><div class="quest-choices"><button class="quest-choice" type="button" data-dist-answer="center">被推向画面中心</button><button class="quest-choice" type="button" data-dist-answer="edge">被推离画面中心</button></div><div class="quest-result" id="questResult3" role="status">等待判断角点方向。</div><div class="quest-lock">先得到透视雷达模块，畸变虫才会现身。</div><a class="quest-next" href="#act4">前往第 4 关 →</a></div>
 </section>
 
 <!-- ============ 第四幕：标定练习 ============ -->
@@ -594,6 +580,7 @@ footer .sig{margin-top:26px;font-size:12px;letter-spacing:.14em}
     <summary>为什么标定完还要用新照片检查？</summary>
     <p>让参与拟合的角点靠近预测位置，只能说明参数解释了这些照片。再用没有参与拟合的照片检查残差，才能看出参数是否对新的距离和角度仍然适用。残差很小，也不保证抓取一定成功；机械臂的坐标变换和控制误差还需要单独检查。</p>
   </details>
+  <div class="quest-card locked" id="quest4" data-quest="3"><div class="quest-top"><div class="quest-avatar">📷</div><div><div class="quest-level">LEVEL 04 · CALIBRATION</div><h3 class="quest-title">标定魔王：校准九个角点</h3></div><div class="quest-boss">BOSS HP<div class="quest-hp"><span class="quest-hpbar"><i></i></span><em>100</em></div></div></div><p class="quest-desc">拖动本章 k₁ 估计滑杆，让预测角点贴近观测角点。残差 RMS 小于 1 px 时，标定核心会击穿魔王护甲。</p><div class="quest-mechanic">通关奖励：相机标定核心</div><div class="quest-input"><span class="quest-readout">当前残差 RMS：<b id="questReadout4">—</b> px</span><button class="quest-btn" id="questAttack4" type="button">提交标定并攻击</button></div><div class="quest-result" id="questResult4" role="status">先完成滑杆拟合，再攻击。</div><div class="quest-lock">先识破畸变虫，再挑战标定魔王。</div><a class="quest-next" href="#act5">前往最终关 →</a></div>
 </section>
 
 <!-- ============ 第五幕 ============ -->
@@ -655,6 +642,7 @@ footer .sig{margin-top:26px;font-size:12px;letter-spacing:.14em}
   </div>
 
   <p>这条曲线演示了一种可能的非线性关系。把畸变归零、再拨到强桶形，你会看到橙点穿过陡降段，示意成功率快速下滑。真实系统是否也有这样的拐点、拐点在哪里，必须通过抓取实验验证。</p>
+  <div class="quest-card locked" id="quest5" data-quest="4"><div class="quest-top"><div class="quest-avatar">🐉</div><div><div class="quest-level">FINAL BOSS · ERROR</div><h3 class="quest-title">偏差魔王：击穿最后护盾</h3></div><div class="quest-boss">BOSS HP<div class="quest-hp"><span class="quest-hpbar"><i></i></span><em>100</em></div></div></div><p class="quest-desc">魔王护盾只允许 10 mm 以内的横向误差。调整上方像素偏差或目标深度，用 ΔX = Z · Δu / f 算出误差并输入。必须算对，也必须低于护盾阈值。</p><div class="quest-mechanic">最终奖励：机械臂任务完成 · 误差魔王徽章</div><div class="quest-input"><label for="questAnswer5">横向误差 ΔX =</label><input id="questAnswer5" type="number" step="0.1" inputmode="decimal" placeholder="输入毫米数"><span class="quest-readout" id="questReadout5"></span><span>mm（护盾 ≤ 10 mm）</span><button class="quest-btn" id="questAttack5" type="button">发射最终攻击</button></div><div class="quest-result" id="questResult5" role="status">拿到标定核心后，最终关才会解锁。</div><div class="quest-lock">击败标定魔王，才能进入最终战。</div><a class="quest-next" href="#top">返回战役开头 ↑</a></div>
 </section>
 
 <!-- ============ 尾声 ============ -->
@@ -1373,28 +1361,15 @@ function renderGrasp(){
   drawGrasp(graspView);
 }
 
-// 夹娃娃机式抓取实验：选择落点，观察机械臂闭合和提升
-var gameCanvas=document.getElementById('robotCanvas'),gameCtx=gameCanvas.getContext('2d');
-var gameKinds=[{id:'battery',name:'能源电池',color:'#f5cc4f',shape:'battery'},{id:'chip',name:'导航芯片',color:'#bd91ff',shape:'chip'},{id:'gear',name:'驱动齿轮',color:'#70d9c4',shape:'gear'},{id:'sensor',name:'视觉传感器',color:'#70c5ff',shape:'sensor'},{id:'core',name:'故障核心',color:'#ff7468',shape:'core'}],gameTasks=['battery','chip','gear'];
-var gameState={round:0,score:0,combo:0,misses:0,x:320,y:192,objects:[],phase:'idle',phaseAt:0,caught:null,ended:false,won:false,raf:0};
-var gameRoundEl=document.getElementById('gameRound'),gameScoreEl=document.getElementById('gameScore'),gameComboEl=document.getElementById('gameCombo'),gameMissEl=document.getElementById('gameMisses'),gameFeedbackEl=document.getElementById('gameFeedback'),gameHintEl=document.getElementById('gameHint'),gameGrabEl=document.getElementById('gameGrab'),gameObjectiveEl=document.getElementById('gameObjective'),gameCalibrationEl=document.getElementById('gameCalibrationState');
-function gameType(id){return gameKinds.find(function(k){return k.id===id})}function gameOffset(){return {x:pixelError*.95+state.k1*105+(state.f-500)*.06,y:pixelError*.24-state.k1*30}}
-function gameSetTask(){var id=gameTasks[Math.min(gameState.round,2)];gameObjectiveEl.textContent=gameState.round<3?'当前要找：'+gameType(id).name:'全部零件已回收';gameRoundEl.textContent=gameState.round+' / 3'}
-function gameBuildPile(){var ids=['battery','chip','gear','sensor','battery','gear','chip','core','sensor'],spots=[[105,200],[202,244],[302,188],[406,242],[520,200],[148,286],[348,296],[493,290],[260,319]];gameState.objects=ids.map(function(id,i){return {kind:id,x:spots[i][0],y:spots[i][1],phase:Math.random()*6,alive:true}});gameSetTask()}
-function gameReset(){if(gameState.raf)cancelAnimationFrame(gameState.raf);gameState={round:0,score:0,combo:0,misses:0,x:320,y:192,objects:[],phase:'idle',phaseAt:0,caught:null,ended:false,won:false,raf:0};gameBuildPile();gameHintEl.textContent='观察视野里的零件，移动机械臂让夹爪对准目标。也可以直接点画面移动到该位置。';gameFeedbackEl.textContent='← → ↑ ↓ 移动 · 点击画面定位 · 空格放下夹爪';drawRobotView()}
-function gameMove(dx,dy){if(gameState.ended||gameState.phase!=='idle')return;gameState.x=Math.max(44,Math.min(596,gameState.x+dx*18));gameState.y=Math.max(166,Math.min(321,gameState.y+dy*16));drawRobotView()}
-function gameDrop(){if(gameState.ended||gameState.phase!=='idle')return;gameState.phase='drop';gameState.phaseAt=performance.now();var nearest=null,best=Infinity;gameState.objects.forEach(function(o){if(!o.alive)return;var d=Math.hypot(gameState.x-o.x,gameState.y-o.y);if(d<best){best=d;nearest=o}});gameState.caught=best<43?nearest:null;gameFeedbackEl.textContent='夹爪下降中……';gameState.raf=requestAnimationFrame(gameAnim)}
-function gameFinish(){var o=gameState.caught;if(o&&o.kind===gameTasks[Math.min(gameState.round,2)]){o.alive=false;gameState.score+=200+gameState.combo*75;gameState.combo++;gameState.round++;gameFeedbackEl.innerHTML='<b>抓取成功！ '+gameType(o.kind).name+' 已装入机甲，+'+(200+(gameState.combo-1)*75)+' 分。</b>';if(gameState.round>=3){gameState.won=true;gameState.ended=true;gameSetTask();gameFeedbackEl.innerHTML='<b>机甲重新启动！完美回收三件核心零件，最终得分 '+gameState.score+'。</b>';gameHintEl.textContent='任务完成。重置机甲，再挑战更高连抓分数。'}else{gameSetTask();gameHintEl.textContent='目标已更换。下一件：'+gameType(gameTasks[gameState.round]).name+'。'}}else{gameState.misses++;gameState.combo=0;if(o&&o.kind==='core')gameFeedbackEl.innerHTML='<b>故障核心！机械臂过载，失误 +1。</b>目标零件是 '+gameType(gameTasks[Math.min(gameState.round,2)]).name+'。';else if(o)gameFeedbackEl.innerHTML='<b>抓错了：'+gameType(o.kind).name+'。</b>目标零件是 '+gameType(gameTasks[Math.min(gameState.round,2)]).name+'。';else gameFeedbackEl.innerHTML='<b>抓空了。</b>相机估计的位置有偏差，夹爪没碰到零件。';if(gameState.misses>=4){gameState.ended=true;gameFeedbackEl.innerHTML='<b>机甲电量耗尽，任务失败。</b>重置后再试；留意视野偏差，提前修正落点。'}}gameState.caught=null;gameState.phase='idle';drawRobotView()}
-function gameAnim(now){if(gameState.ended)return;var t=now-gameState.phaseAt;if(t<520)gameState.phase='drop';else if(t<820)gameState.phase='close';else if(t<1480)gameState.phase='lift';else{gameFinish();return}drawRobotView();gameState.raf=requestAnimationFrame(gameAnim)}
-function gameShape(c,k,x,y,z){c.save();c.translate(x,y);c.scale(z,z);c.fillStyle=k.color;c.strokeStyle='rgba(255,255,255,.72)';c.lineWidth=1.5;if(k.shape==='battery'){c.beginPath();c.roundRect(-22,-15,44,30,5);c.fill();c.fillRect(-7,-20,14,5);c.fillStyle='#444536';c.fillRect(-3,-9,6,16)}else if(k.shape==='chip'){c.fillRect(-19,-17,38,34);c.strokeRect(-19,-17,38,34);for(var p=-12;p<=12;p+=8){c.beginPath();c.moveTo(p,-21);c.lineTo(p,-16);c.moveTo(p,16);c.lineTo(p,21);c.stroke()}}else if(k.shape==='gear'){c.beginPath();for(var q=0;q<24;q++){var a=q*Math.PI/12,r=q%3===0?22:17;c.lineTo(Math.cos(a)*r,Math.sin(a)*r)}c.closePath();c.fill();c.fillStyle='#293b3b';c.beginPath();c.arc(0,0,7,0,Math.PI*2);c.fill()}else if(k.shape==='sensor'){c.beginPath();c.arc(0,0,20,0,Math.PI*2);c.fill();c.fillStyle='#243843';c.beginPath();c.arc(0,0,10,0,Math.PI*2);c.fill();c.stroke()}else{c.beginPath();c.moveTo(0,-22);c.lineTo(19,-10);c.lineTo(16,14);c.lineTo(0,23);c.lineTo(-16,14);c.lineTo(-19,-10);c.closePath();c.fill();c.stroke();c.fillStyle='#fff1d8';c.font='bold 17px system-ui';c.textAlign='center';c.fillText('!',0,6)}c.restore()}
-function drawRobotView(){var w=gameCanvas.clientWidth||800,h=w*9/16,dpr=Math.min(devicePixelRatio||1,2);if(gameCanvas.width!==Math.round(w*dpr)||gameCanvas.height!==Math.round(h*dpr)){gameCanvas.width=Math.round(w*dpr);gameCanvas.height=Math.round(h*dpr)}var c=gameCtx,now=performance.now();c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);c.save();c.scale(w/640,h/360);var bg=c.createLinearGradient(0,0,0,360);bg.addColorStop(0,'#17252e');bg.addColorStop(.55,'#243840');bg.addColorStop(1,'#11191c');c.fillStyle=bg;c.fillRect(0,0,640,360);
- c.fillStyle='#304249';c.fillRect(28,48,584,278);c.strokeStyle='#72858a';c.lineWidth=3;c.strokeRect(28,48,584,278);c.fillStyle='#19262b';c.fillRect(39,153,562,163);c.strokeStyle='#ffffff20';for(var gy=176;gy<318;gy+=28){c.beginPath();c.moveTo(42,gy);c.lineTo(598,gy);c.stroke()}c.fillStyle='#bbc9c4';c.fillRect(42,51,556,12);c.fillStyle='#63787c';c.fillRect(60,63,8,13);c.fillRect(572,63,8,13);c.fillStyle='#0d171c';c.fillRect(12,10,255,27);c.fillStyle='#c0d5d2';c.font='12px ui-monospace,monospace';c.fillText('ARM-CAM 07  /  LIVE DEPTH',20,28);c.fillStyle='#f4d56e';c.fillText('CORE '+(gameState.round+1)+' / 3',510,28);
- var off=gameOffset(),phase=gameState.phase,t=now-gameState.phaseAt,clawY=gameState.y;if(phase==='drop')clawY+=Math.min(1,t/520)*70;if(phase==='close')clawY+=70;if(phase==='lift')clawY+=70*(1-Math.min(1,(t-820)/660));
- gameState.objects.forEach(function(o){if(!o.alive||o===gameState.caught&&phase==='lift')return;var wob=Math.sin(now/440+o.phase)*1.3,x=o.x+off.x,y=o.y+off.y+wob;c.fillStyle='#0005';c.beginPath();c.ellipse(x,y+15,26,7,0,0,Math.PI*2);c.fill();gameShape(c,gameType(o.kind),x,y,1);if(o.kind===gameTasks[Math.min(gameState.round,2)]){c.strokeStyle='#f5cc4f55';c.beginPath();c.arc(x,y,29,0,Math.PI*2);c.stroke()}});
- c.fillStyle='#0d1518';c.fillRect(524,70,64,70);c.strokeStyle='#f2a34a';c.strokeRect(524,70,64,70);c.fillStyle='#e7a34f';c.font='10px system-ui';c.fillText('机甲收纳舱',529,85);c.fillStyle='#19292d';c.fillRect(531,95,50,36);
- var ax=gameState.x,ay=clawY;c.fillStyle='#e4e9df';c.fillRect(ax-24,58,48,14);c.fillStyle='#9db1ad';c.fillRect(ax-5,72,10,ay-84);c.strokeStyle='#f2a34a';c.lineWidth=3;c.beginPath();c.moveTo(ax,ay-9);c.lineTo(ax,ay+8);c.stroke();var shut=phase==='close'||phase==='lift';c.strokeStyle='#e6e9dd';c.lineWidth=5;c.lineCap='round';c.beginPath();c.moveTo(ax-8,ay+4);c.lineTo(ax-(shut?5:18),ay+23);c.moveTo(ax+8,ay+4);c.lineTo(ax+(shut?5:18),ay+23);c.stroke();if(gameState.caught&&phase==='lift')gameShape(c,gameType(gameState.caught.kind),ax,ay+40,.72);
- c.strokeStyle='#70eee0';c.lineWidth=1.5;c.beginPath();c.arc(gameState.x,gameState.y,23,0,Math.PI*2);c.moveTo(gameState.x-31,gameState.y);c.lineTo(gameState.x+31,gameState.y);c.moveTo(gameState.x,gameState.y-31);c.lineTo(gameState.x,gameState.y+31);c.stroke();c.fillStyle='#b9d5d0';c.font='10px system-ui';c.fillText('抓取点',gameState.x+26,gameState.y+3);c.strokeStyle='#ffffff33';c.strokeRect(8,8,624,344);c.restore();var mag=Math.round(Math.hypot(off.x,off.y));gameCalibrationEl.textContent='相机偏差：'+mag+' px';gameRoundEl.textContent=gameState.round+' / 3';gameScoreEl.textContent=gameState.score;gameComboEl.textContent=gameState.combo;gameMissEl.textContent=gameState.misses+' / 4';gameGrabEl.disabled=gameState.ended||gameState.phase!=='idle';gameGrabEl.textContent=gameState.ended?(gameState.won?'任务完成':'机甲关机'):(gameState.phase==='idle'?'放下夹爪':gameState.phase==='drop'?'下降中…':gameState.phase==='close'?'合拢！':'提升中…')}
- gameCanvas.addEventListener('pointerdown',function(e){if(gameState.phase!=='idle'||gameState.ended)return;var r=gameCanvas.getBoundingClientRect();gameState.x=(e.clientX-r.left)/r.width*640;gameState.y=(e.clientY-r.top)/r.height*360;drawRobotView()});Array.prototype.forEach.call(document.querySelectorAll('[data-move]'),function(b){b.addEventListener('click',function(){var a=b.getAttribute('data-move').split(',');gameMove(+a[0],+a[1])})});gameGrabEl.addEventListener('click',gameDrop);document.getElementById('gameRestart').addEventListener('click',gameReset);document.addEventListener('keydown',function(e){var r=document.getElementById('mission').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||/INPUT|TEXTAREA|BUTTON|SELECT/.test((e.target&&e.target.tagName)||''))return;var m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};if(m[e.key]){e.preventDefault();gameMove(m[e.key][0],m[e.key][1])}if(e.code==='Space'){e.preventDefault();gameDrop()}});window.addEventListener('resize',drawRobotView);gameReset();
+// 章节战役：每关直接调用前面实验环节的参数与结论
+var campaign={unlocked:0,cleared:[false,false,false,false,false]},questRewards=['精准夹爪','透视雷达','畸变视觉','标定核心','任务完成'];
+function campaignClear(level,message){campaign.cleared[level]=true;campaign.unlocked=Math.max(campaign.unlocked,level+1);var ending=level<4?'\u4e0b\u4e00\u5173\u5df2\u89e3\u9501\u3002':'\u6218\u5f79\u901a\u5173\uff01\u4e94\u4e2a\u6a21\u5757\u9f50\u5907\u3002';document.getElementById('questResult'+(level+1)).innerHTML='<b>\u547d\u4e2d\uff01'+message+'</b><br>\u83b7\u5f97\u6a21\u5757\uff1a'+questRewards[level]+'\u3002'+ending;renderCampaign()}
+function renderCampaign(){document.querySelectorAll('[data-quest]').forEach(function(card,i){var locked=i>campaign.unlocked&&!campaign.cleared[i];card.classList.toggle('locked',locked);card.classList.toggle('cleared',campaign.cleared[i]);var hp=card.querySelector('.quest-boss em');if(hp)hp.textContent=campaign.cleared[i]?'0':'100';var btn=card.querySelector('.quest-btn');if(btn)btn.disabled=locked||campaign.cleared[i]});document.querySelectorAll('.campaign-node').forEach(function(n,i){n.classList.toggle('done',campaign.cleared[i])});var count=campaign.cleared.filter(Boolean).length;document.getElementById('campaignStatus').textContent=count===5?'战役完成 · 机械臂已修复，误差魔王被击败！':'核心模块 '+count+' / 5 · 第 '+(campaign.unlocked+1)+' 关已开放';var r2=document.getElementById('questReadout2'),r4=document.getElementById('questReadout4'),r5=document.getElementById('questReadout5');if(r2)r2.textContent='当前 '+(state.f*.12/.60).toFixed(1);if(r4)r4.textContent=calibrationStats().rms.toFixed(1);if(r5)r5.textContent=(1000*depth*pixelError/state.f).toFixed(1)}
+document.getElementById('questAttack1').addEventListener('click',function(){playGraspAnimation();if(Math.abs(graspState.offset)<=graspState.margin)campaignClear(0,'偏移 '+Math.abs(graspState.offset)+' px 未超过容差 '+graspState.margin+' px，抓取命中！');else document.getElementById('questResult1').textContent='攻击落空：偏移 '+Math.abs(graspState.offset)+' px 大于容差 '+graspState.margin+' px，调节上方滑杆再试。'});
+document.getElementById('questAttack2').addEventListener('click',function(){var v=parseFloat(document.getElementById('questAnswer2').value),answer=state.f*.12/.60;if(isFinite(v)&&Math.abs(v-answer)<=1)campaignClear(1,'你算出 '+answer.toFixed(1)+' px，针孔投影命中！');else document.getElementById('questResult2').textContent='没命中：检查 u−cₓ = fX/Z，再按当前焦距计算。正确值约 '+answer.toFixed(1)+' px。'});
+Array.prototype.forEach.call(document.querySelectorAll('[data-dist-answer]'),function(b){b.addEventListener('click',function(){var expected=state.k1<-.0001?'center':state.k1>.0001?'edge':'center';if(b.getAttribute('data-dist-answer')===expected)campaignClear(2,state.k1<0?'负 k₁ 把边缘角点拉向中心，你识破了桶形畸变。':state.k1>0?'正 k₁ 把边缘角点推离中心，你识破了枕形畸变。':'k₁ 为零，角点没有径向偏移。');else document.getElementById('questResult3').textContent='判断错误：观察第三幕角点与格点的方向，再试一次。'})});
+document.getElementById('questAttack4').addEventListener('click',function(){var rms=calibrationStats().rms;if(rms<1)campaignClear(3,'九个角点 RMS 仅 '+rms.toFixed(2)+' px，标定完成！');else document.getElementById('questResult4').textContent='护甲还在：当前残差 '+rms.toFixed(1)+' px。继续调 k₁ 估计值，让两组角点贴合。'});
+document.getElementById('questAttack5').addEventListener('click',function(){var v=parseFloat(document.getElementById('questAnswer5').value),answer=1000*depth*pixelError/state.f;if(answer<10&&isFinite(v)&&Math.abs(v-answer)<.51)campaignClear(4,'误差 '+answer.toFixed(1)+' mm 小于 10 mm，魔王护盾崩溃！');else document.getElementById('questResult5').textContent=answer>=10?'护盾未破：误差 '+answer.toFixed(1)+' mm 超过 10 mm。调低像素偏差或改变深度后重算。':'数值不匹配：按 ΔX = Z · Δu / f 换算成毫米。当前约 '+answer.toFixed(1)+' mm。'});
 
 function render(){
   var st = errorStats();
@@ -1445,7 +1420,7 @@ function render(){
   elPixelError.style.setProperty('--pct', (pixelError / 40 * 100).toFixed(2) + '%');
   elDepth.style.setProperty('--pct', ((depth - 0.30) / 0.90 * 100).toFixed(2) + '%');
   renderGrasp();
-  drawRobotView();
+  renderCampaign();
 }
 
 /* ==================================================
@@ -1477,6 +1452,7 @@ function onGraspParameter(){
   graspState.margin = parseInt(elGraspMargin.value, 10);
   graspState.progress = 0;
   renderGrasp();
+  renderCampaign();
 }
 
 function playGraspAnimation(){
